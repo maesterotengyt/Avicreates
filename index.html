@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AVI CREATES — Cinematic Consulting</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600&family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#060606;--surface:#0c0c0c;--card:#111;--card-b:rgba(255,255,255,.03);
+  --white:#e8e4de;--white-dim:rgba(232,228,222,.6);--amber:#d4a44a;
+  --amber-dim:#9a7530;--amber-glow:rgba(212,164,74,.12);
+  --gray:#555;--gray-l:#888;--red-warm:#c94c4c;--green:#5cb97a;
+  --letterbox:16px;--nav-h:72px;
+}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--white);overflow-x:hidden;font-weight:300}
+
+/* ===== FILM GRAIN ===== */
+body::after{
+  content:'';position:fixed;inset:0;z-index:10000;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.035'/%3E%3C/svg%3E");
+  opacity:.6;mix-blend-mode:overlay;
+}
+
+/* ===== LETTERBOX BARS ===== */
+.letterbox-top,.letterbox-bottom{
+  position:fixed;left:0;width:100%;height:var(--letterbox);background:var(--bg);z-index:9998;
+}
+.letterbox-top{top:0}
+.letterbox-bottom{bottom:0}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--amber-dim);border-radius:1px}
+
+a{color:inherit;text-decoration:none}
+
+/* ===== CUSTOM CURSOR ===== */
+@media(hover:hover){
+  body{cursor:crosshair}
+  a,button,.work-item,.module,.package,.gig-card{cursor:pointer}
+}
+
+/* ===== NAV ===== */
+nav{
+  position:fixed;top:var(--letterbox);left:0;width:100%;z-index:9000;
+  height:var(--nav-h);display:flex;justify-content:space-between;align-items:center;
+  padding:0 48px;background:rgba(6,6,6,.85);backdrop-filter:blur(20px) saturate(1.4);
+  border-bottom:1px solid rgba(255,255,255,.04);
+}
+.nav-logo{
+  font-family:'Syne',sans-serif;font-size:20px;letter-spacing:8px;
+  font-weight:800;color:var(--amber);cursor:pointer;text-transform:uppercase;
+}
+.nav-links{display:flex;gap:28px;list-style:none;align-items:center}
+.nav-links a{
+  color:var(--gray-l);font-size:11px;letter-spacing:3px;
+  text-transform:uppercase;font-weight:400;transition:all .3s;position:relative;cursor:pointer;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-3px;left:50%;width:0;height:1px;
+  background:var(--amber);transition:all .4s cubic-bezier(.25,.8,.25,1);transform:translateX(-50%);
+}
+.nav-links a:hover,.nav-links a.active{color:var(--white)}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%}
+.nav-cta{
+  padding:10px 28px;font-size:10px;letter-spacing:3px;text-transform:uppercase;
+  font-weight:600;background:transparent;color:var(--amber);border:1px solid var(--amber);
+  cursor:pointer;transition:all .4s;font-family:'Outfit',sans-serif;
+}
+.nav-cta:hover{background:var(--amber);color:var(--bg)}
+.nav-ham{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:6px;z-index:9001}
+.nav-ham span{width:22px;height:1px;background:var(--white);transition:all .3s}
+
+/* ===== PAGE SYSTEM ===== */
+.page{display:none;padding-top:calc(var(--letterbox) + var(--nav-h));padding-bottom:var(--letterbox)}
+.page.active{display:block}
+
+/* ===== HERO ===== */
+.hero{
+  min-height:100vh;display:flex;flex-direction:column;justify-content:center;
+  align-items:center;text-align:center;position:relative;
+  padding:0 24px;overflow:hidden;
+}
+/* Anamorphic lens flare */
+.hero::before{
+  content:'';position:absolute;top:35%;left:50%;transform:translate(-50%,-50%);
+  width:160%;height:2px;
+  background:linear-gradient(90deg,transparent 0%,rgba(212,164,74,.0) 20%,rgba(212,164,74,.15) 45%,rgba(255,220,140,.35) 50%,rgba(212,164,74,.15) 55%,rgba(212,164,74,.0) 80%,transparent 100%);
+  filter:blur(1px);pointer-events:none;animation:flareShift 8s ease-in-out infinite;
+}
+/* Radial atmosphere */
+.hero::after{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 50% at 50% 40%,rgba(212,164,74,.04),transparent 70%);
+  pointer-events:none;
+}
+/* Viewfinder corners */
+.vf-corner{
+  position:absolute;width:48px;height:48px;border:1px solid rgba(232,228,222,.12);
+  pointer-events:none;z-index:2;
+}
+.vf-corner.tl{top:80px;left:48px;border-right:none;border-bottom:none}
+.vf-corner.tr{top:80px;right:48px;border-left:none;border-bottom:none}
+.vf-corner.bl{bottom:48px;left:48px;border-right:none;border-top:none}
+.vf-corner.br{bottom:48px;right:48px;border-left:none;border-top:none}
+/* Viewfinder center cross */
+.vf-cross{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:24px;height:24px;pointer-events:none;z-index:2;opacity:.15;
+}
+.vf-cross::before,.vf-cross::after{
+  content:'';position:absolute;background:var(--white);
+}
+.vf-cross::before{width:1px;height:100%;left:50%;top:0;transform:translateX(-50%)}
+.vf-cross::after{width:100%;height:1px;top:50%;left:0;transform:translateY(-50%)}
+/* Timecode */
+.hero-timecode{
+  position:absolute;bottom:48px;right:48px;font-size:11px;letter-spacing:4px;
+  color:rgba(232,228,222,.15);font-variant-numeric:tabular-nums;z-index:2;
+  font-family:'Outfit',monospace;
+}
+.hero-rec{
+  position:absolute;top:80px;right:48px;font-size:10px;letter-spacing:3px;
+  color:var(--red-warm);z-index:2;display:flex;align-items:center;gap:8px;
+  opacity:0;animation:fadeIn 1s 1.5s forwards;
+}
+.hero-rec::before{
+  content:'';width:6px;height:6px;border-radius:50%;background:var(--red-warm);
+  animation:recBlink 1.5s infinite;
+}
+.hero-tag{
+  font-size:11px;letter-spacing:8px;text-transform:uppercase;color:var(--amber-dim);
+  margin-bottom:40px;z-index:2;position:relative;
+  opacity:0;animation:fadeUp .8s .4s forwards;
+}
+.hero h1{
+  font-family:'Playfair Display',serif;font-weight:900;
+  font-size:clamp(48px,9vw,120px);line-height:.88;letter-spacing:-1px;
+  z-index:2;position:relative;
+  opacity:0;animation:fadeUp .9s .6s forwards;
+}
+.hero h1 .line2{
+  display:block;font-style:italic;font-weight:700;
+  color:transparent;-webkit-text-stroke:1.5px var(--amber);
+  font-size:clamp(36px,7vw,96px);margin-top:4px;
+}
+.hero-sub{
+  font-family:'Playfair Display',serif;font-style:italic;font-weight:400;
+  font-size:clamp(16px,2.2vw,22px);color:var(--gray-l);margin-top:36px;
+  max-width:480px;line-height:1.7;z-index:2;position:relative;
+  opacity:0;animation:fadeUp .8s .9s forwards;
+}
+.hero-cta{
+  margin-top:48px;display:flex;gap:16px;flex-wrap:wrap;justify-content:center;
+  z-index:2;position:relative;
+  opacity:0;animation:fadeUp .8s 1.1s forwards;
+}
+.btn{
+  padding:16px 40px;font-size:11px;letter-spacing:3px;text-transform:uppercase;
+  font-family:'Outfit',sans-serif;font-weight:500;border:none;cursor:pointer;
+  transition:all .45s cubic-bezier(.25,.8,.25,1);display:inline-block;position:relative;overflow:hidden;
+}
+.btn::after{
+  content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.08),transparent);
+  transform:translateX(-100%);transition:transform .6s;
+}
+.btn:hover::after{transform:translateX(100%)}
+.btn-primary{background:var(--amber);color:var(--bg)}
+.btn-primary:hover{box-shadow:0 0 40px rgba(212,164,74,.2),0 8px 32px rgba(0,0,0,.4);transform:translateY(-2px)}
+.btn-outline{background:transparent;color:var(--white);border:1px solid rgba(232,228,222,.12)}
+.btn-outline:hover{border-color:var(--amber);color:var(--amber)}
+.btn-sm{padding:12px 28px;font-size:10px;letter-spacing:2px}
+
+/* ===== SCROLL CUE ===== */
+.scroll-cue{
+  position:absolute;bottom:48px;left:48px;z-index:2;
+  display:flex;align-items:center;gap:12px;
+  opacity:0;animation:fadeIn 1s 1.6s forwards;
+}
+.scroll-cue-line{width:32px;height:1px;background:linear-gradient(90deg,var(--amber),transparent)}
+.scroll-cue span{font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--gray)}
+
+/* ===== SECTION UTILS ===== */
+.sec{padding:120px 48px;position:relative}
+.sec-label{
+  font-size:10px;letter-spacing:8px;text-transform:uppercase;color:var(--amber-dim);
+  margin-bottom:12px;
+}
+.sec-title{
+  font-family:'Playfair Display',serif;font-weight:900;
+  font-size:clamp(32px,4.5vw,64px);line-height:1;margin-bottom:48px;letter-spacing:-0.5px;
+}
+.sec-title em{font-style:italic;font-weight:400;color:var(--amber)}
+.max-w{max-width:1280px;margin:0 auto}
+.divider{width:100%;height:1px;background:linear-gradient(90deg,transparent,rgba(212,164,74,.1),transparent)}
+
+/* ===== FILMSTRIP DIVIDER ===== */
+.filmstrip{
+  display:flex;align-items:center;padding:0 48px;gap:0;overflow:hidden;height:48px;
+}
+.filmstrip-hole{
+  width:12px;height:10px;border-radius:2px;border:1px solid rgba(232,228,222,.08);
+  flex-shrink:0;margin:0 8px;
+}
+.filmstrip-cell{
+  flex:1;height:32px;border:1px solid rgba(232,228,222,.04);
+  background:rgba(212,164,74,.01);min-width:60px;
+}
+
+/* ===== CREDITS BAR ===== */
+.credits{
+  display:flex;align-items:center;justify-content:center;gap:48px;padding:56px 24px;
+  flex-wrap:wrap;
+}
+.credit{text-align:center;opacity:.4;transition:opacity .4s}
+.credit:hover{opacity:1}
+.credit-label{font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--amber-dim);margin-bottom:4px}
+.credit-val{font-family:'Syne',sans-serif;font-size:18px;letter-spacing:4px;font-weight:700;text-transform:uppercase}
+
+/* ===== ABOUT ===== */
+.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:80px;align-items:center}
+.about-text p{color:var(--gray-l);line-height:2;font-size:14px;margin-bottom:16px}
+.about-text p strong{color:var(--white);font-weight:500}
+.about-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:36px}
+.stat{text-align:center;padding:20px 0;border:1px solid rgba(232,228,222,.04);background:var(--card-b)}
+.stat-num{font-family:'Playfair Display',serif;font-size:36px;font-weight:900;color:var(--amber);line-height:1}
+.stat-label{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--gray);margin-top:6px}
+.about-visual{position:relative;display:flex;align-items:center;justify-content:center;min-height:480px}
+.director-card{
+  width:300px;height:400px;position:relative;
+  border:1px solid rgba(232,228,222,.06);overflow:hidden;
+  background:linear-gradient(160deg,rgba(212,164,74,.04),rgba(6,6,6,.8));
+}
+.director-card::before{
+  content:'';position:absolute;inset:12px;border:1px solid rgba(232,228,222,.06);pointer-events:none;
+}
+.director-card-inner{
+  position:absolute;inset:24px;display:flex;flex-direction:column;
+  justify-content:flex-end;padding:24px;
+}
+.director-card .dc-label{
+  font-size:9px;letter-spacing:5px;text-transform:uppercase;color:var(--amber-dim);margin-bottom:8px;
+}
+.director-card .dc-name{
+  font-family:'Playfair Display',serif;font-size:28px;font-weight:900;line-height:1.1;
+}
+.director-card .dc-role{font-size:11px;color:var(--gray-l);margin-top:8px;letter-spacing:1px}
+.director-card .dc-watermark{
+  position:absolute;top:20px;right:20px;font-family:'Syne',sans-serif;
+  font-size:80px;font-weight:800;color:rgba(212,164,74,.04);line-height:1;
+}
+/* Floating film elements around the card */
+.float-el{
+  position:absolute;font-size:9px;letter-spacing:3px;text-transform:uppercase;
+  color:rgba(232,228,222,.1);white-space:nowrap;
+}
+.float-el.f1{top:20px;left:-20px;transform:rotate(-90deg);transform-origin:left bottom}
+.float-el.f2{bottom:20px;right:-60px;transform:rotate(90deg);transform-origin:right top}
+
+/* ===== WORK / PORTFOLIO ===== */
+.work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.work-item{
+  position:relative;overflow:hidden;aspect-ratio:16/9;background:var(--card);
+}
+.work-item-bg{
+  width:100%;height:100%;display:flex;align-items:center;justify-content:center;
+  transition:transform .7s cubic-bezier(.25,.8,.25,1),filter .5s;
+  filter:brightness(.7) saturate(.6);
+}
+.work-item:hover .work-item-bg{transform:scale(1.06);filter:brightness(.9) saturate(.9)}
+.work-item-bg span{
+  font-family:'Syne',sans-serif;font-size:16px;letter-spacing:6px;font-weight:700;
+  color:rgba(232,228,222,.08);text-align:center;text-transform:uppercase;padding:16px;
+}
+.work-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(0deg,rgba(6,6,6,.95) 0%,rgba(6,6,6,.2) 40%,transparent 65%);
+  display:flex;flex-direction:column;justify-content:flex-end;padding:20px;
+  opacity:0;transition:opacity .45s;
+}
+.work-item:hover .work-overlay{opacity:1}
+.work-overlay .wo-cat{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--amber);margin-bottom:6px}
+.work-overlay h3{font-family:'Playfair Display',serif;font-size:18px;font-weight:700}
+.work-overlay p{font-size:11px;color:var(--gray-l);margin-top:3px;letter-spacing:1px}
+.work-overlay .wo-link{
+  display:inline-flex;align-items:center;gap:6px;margin-top:12px;
+  font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--white);
+  border:1px solid rgba(232,228,222,.15);padding:6px 14px;transition:all .3s;width:fit-content;
+}
+.work-overlay .wo-link:hover{border-color:var(--amber);color:var(--amber)}
+/* Viewfinder overlay on work items */
+.work-item::after{
+  content:'';position:absolute;inset:8px;border:1px solid rgba(232,228,222,.04);
+  pointer-events:none;opacity:0;transition:opacity .4s;
+}
+.work-item:hover::after{opacity:1}
+.work-item.w-wide{grid-column:span 2;aspect-ratio:32/9}
+.work-item.w-wide .work-item-bg span{font-size:22px;letter-spacing:8px}
+
+/* ===== CURRICULUM ===== */
+.curriculum-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.module{
+  border:1px solid rgba(232,228,222,.04);padding:32px;position:relative;
+  background:var(--card-b);transition:all .5s cubic-bezier(.25,.8,.25,1);overflow:hidden;
+}
+.module::before{
+  content:'';position:absolute;bottom:0;left:0;width:0;height:2px;
+  background:linear-gradient(90deg,var(--amber),transparent);transition:width .5s cubic-bezier(.25,.8,.25,1);
+}
+.module:hover{border-color:rgba(212,164,74,.12);background:rgba(212,164,74,.02)}
+.module:hover::before{width:100%}
+.module-num{
+  font-family:'Playfair Display',serif;font-size:52px;font-weight:900;
+  color:rgba(212,164,74,.06);position:absolute;top:10px;right:16px;line-height:1;
+}
+.module h3{font-family:'Syne',sans-serif;font-size:16px;letter-spacing:2px;font-weight:700;margin-bottom:10px;text-transform:uppercase}
+.module p{color:var(--gray-l);font-size:12.5px;line-height:1.85}
+.module-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.module-tag{font-size:8px;letter-spacing:2px;text-transform:uppercase;padding:4px 10px;border:1px solid rgba(212,164,74,.12);color:var(--amber-dim)}
+
+/* ===== TESTIMONIAL ===== */
+.testimonial{text-align:center;max-width:720px;margin:0 auto;padding:120px 48px;position:relative}
+.testimonial::before{
+  content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:300px;height:300px;border-radius:50%;
+  background:radial-gradient(circle,rgba(212,164,74,.03),transparent 70%);
+  pointer-events:none;
+}
+.testimonial blockquote{
+  font-family:'Playfair Display',serif;font-style:italic;font-weight:400;
+  font-size:clamp(20px,3vw,30px);line-height:1.65;position:relative;z-index:1;
+}
+.testimonial blockquote::before{
+  content:'\201C';display:block;font-size:64px;color:var(--amber);
+  line-height:1;margin-bottom:12px;font-style:normal;
+}
+.testimonial cite{
+  display:block;margin-top:28px;font-style:normal;font-family:'Outfit',sans-serif;
+  font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--amber);
+}
+.testimonial .cite-role{font-size:11px;color:var(--gray);letter-spacing:1px;margin-top:4px;display:block}
+
+/* ===== BOOKING PAGE ===== */
+.booking-hero{
+  padding:48px 48px 32px;text-align:center;position:relative;
+}
+.booking-hero::after{
+  content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:100%;height:100%;
+  background:radial-gradient(ellipse 50% 80% at 50% 0%,rgba(212,164,74,.04),transparent);
+  pointer-events:none;
+}
+.booking-tabs{
+  display:flex;justify-content:center;gap:0;margin:36px auto 0;max-width:440px;
+  border:1px solid rgba(232,228,222,.06);
+}
+.booking-tab{
+  flex:1;padding:14px 24px;font-size:10px;letter-spacing:3px;text-transform:uppercase;
+  font-weight:600;background:transparent;color:var(--gray);
+  border:none;cursor:pointer;transition:all .35s;font-family:'Outfit',sans-serif;
+}
+.booking-tab.active{background:var(--amber);color:var(--bg)}
+.booking-tab:hover:not(.active){color:var(--white)}
+.booking-content{max-width:1100px;margin:0 auto;padding:48px}
+
+/* PACKAGES */
+.packages-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.package{
+  border:1px solid rgba(232,228,222,.04);padding:36px 28px;position:relative;
+  background:var(--card-b);transition:all .5s;display:flex;flex-direction:column;
+}
+.package:hover{border-color:rgba(212,164,74,.2);transform:translateY(-4px)}
+.package.featured{border-color:rgba(212,164,74,.25);background:linear-gradient(160deg,rgba(212,164,74,.06),var(--card-b))}
+.package.featured::after{
+  content:'POPULAR';position:absolute;top:14px;right:14px;
+  font-size:8px;letter-spacing:2px;padding:4px 10px;
+  background:var(--amber);color:var(--bg);font-weight:700;
+}
+.package-name{font-family:'Syne',sans-serif;font-size:20px;letter-spacing:3px;font-weight:700;text-transform:uppercase;margin-bottom:8px}
+.package-price{font-family:'Playfair Display',serif;font-size:40px;font-weight:900;color:var(--amber);line-height:1}
+.package-price small{font-size:13px;color:var(--gray);font-family:'Outfit',sans-serif;font-weight:300}
+.package-desc{color:var(--gray-l);font-size:12.5px;line-height:1.7;margin:14px 0 20px;flex:1}
+.package-features{list-style:none;margin-bottom:24px}
+.package-features li{
+  padding:7px 0;font-size:12px;color:var(--gray-l);
+  border-bottom:1px solid rgba(232,228,222,.03);display:flex;align-items:center;gap:8px;
+}
+.package-features li::before{content:'◈';color:var(--amber-dim);font-size:7px}
+.package .btn{width:100%;text-align:center}
+
+/* GIG SERVICES */
+.gig-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+.gig-card{
+  border:1px solid rgba(232,228,222,.04);padding:32px;background:var(--card-b);
+  transition:all .4s;position:relative;overflow:hidden;
+}
+.gig-card:hover{border-color:rgba(212,164,74,.15)}
+.gig-card::before{
+  content:'';position:absolute;top:0;left:0;width:100%;height:2px;
+  background:linear-gradient(90deg,var(--amber),transparent);opacity:0;transition:opacity .4s;
+}
+.gig-card:hover::before{opacity:1}
+.gig-icon{font-size:24px;margin-bottom:14px;display:block}
+.gig-card h3{font-family:'Syne',sans-serif;font-size:16px;letter-spacing:2px;font-weight:700;text-transform:uppercase;margin-bottom:8px}
+.gig-card p{color:var(--gray-l);font-size:12px;line-height:1.85;margin-bottom:16px}
+.gig-rate{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--amber);margin-bottom:14px}
+.gig-rate small{font-size:11px;color:var(--gray);font-family:'Outfit',sans-serif;font-weight:300}
+
+/* ===== MODAL ===== */
+.modal-overlay{
+  display:none;position:fixed;inset:0;background:rgba(6,6,6,.94);
+  z-index:20000;align-items:center;justify-content:center;
+  backdrop-filter:blur(12px);
+}
+.modal-overlay.open{display:flex}
+.modal{
+  background:var(--surface);border:1px solid rgba(232,228,222,.06);
+  width:90%;max-width:500px;max-height:85vh;overflow-y:auto;padding:44px;
+  position:relative;animation:fadeUp .4s forwards;
+}
+.modal::before{content:'';position:absolute;inset:8px;border:1px solid rgba(232,228,222,.03);pointer-events:none}
+.modal-close{
+  position:absolute;top:16px;right:16px;background:none;border:none;
+  color:var(--gray);font-size:20px;cursor:pointer;transition:color .3s;
+  width:28px;height:28px;display:flex;align-items:center;justify-content:center;
+}
+.modal-close:hover{color:var(--white)}
+.modal h2{font-family:'Playfair Display',serif;font-size:28px;font-weight:900;margin-bottom:4px}
+.modal .modal-sub{font-size:12px;color:var(--amber);letter-spacing:2px;margin-bottom:24px;display:block}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-group{margin-bottom:16px}
+.form-group label{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--gray);display:block;margin-bottom:5px}
+.form-group input,.form-group textarea,.form-group select{
+  width:100%;padding:11px 12px;font-size:13px;font-family:'Outfit',sans-serif;
+  background:rgba(232,228,222,.03);border:1px solid rgba(232,228,222,.06);
+  color:var(--white);outline:none;transition:border-color .3s;font-weight:300;
+}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:var(--amber)}
+.form-group select{cursor:pointer;-webkit-appearance:none;appearance:none}
+.form-group select option{background:var(--surface);color:var(--white)}
+.form-group textarea{resize:none;height:80px}
+.form-success{display:none;text-align:center;padding:40px 16px}
+.form-success .fs-icon{font-size:44px;margin-bottom:14px;display:block}
+.form-success h3{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;margin-bottom:6px}
+.form-success p{color:var(--gray-l);font-size:13px;line-height:1.6}
+
+/* ===== CONTACT ===== */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}
+.contact-detail{margin-bottom:20px}
+.contact-detail label{font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--amber-dim);display:block;margin-bottom:4px}
+.contact-detail a,.contact-detail span{color:var(--white);font-size:14px}
+.contact-detail a:hover{color:var(--amber)}
+.social-row{display:flex;gap:10px;margin-top:24px}
+.social-btn{
+  width:36px;height:36px;border:1px solid rgba(232,228,222,.08);
+  display:flex;align-items:center;justify-content:center;
+  transition:all .3s;font-size:10px;font-weight:600;color:var(--gray-l);letter-spacing:1px;
+}
+.social-btn:hover{border-color:var(--amber);color:var(--amber)}
+
+/* ===== FOOTER ===== */
+footer{
+  border-top:1px solid rgba(232,228,222,.03);padding:36px 48px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.footer-logo{font-family:'Syne',sans-serif;font-size:14px;letter-spacing:5px;font-weight:800;color:var(--amber-dim);text-transform:uppercase}
+.footer-links{display:flex;gap:20px}
+.footer-links a{color:var(--gray);font-size:10px;letter-spacing:2px;text-transform:uppercase;transition:color .3s;cursor:pointer}
+.footer-links a:hover{color:var(--amber)}
+.footer-copy{font-size:9px;color:rgba(232,228,222,.12);letter-spacing:1px}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes recBlink{0%,100%{opacity:1}50%{opacity:.2}}
+@keyframes flareShift{0%,100%{transform:translate(-50%,-50%) scaleX(1);opacity:.8}50%{transform:translate(-50%,-50%) scaleX(1.15);opacity:1}}
+@keyframes scanline{0%{top:-4px}100%{top:100%}}
+
+.reveal{opacity:0;transform:translateY(22px);transition:all .7s cubic-bezier(.25,.8,.25,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ===== MOBILE NAV OVERLAY ===== */
+.mobile-nav{
+  display:none;position:fixed;inset:0;background:rgba(6,6,6,.98);
+  z-index:9500;flex-direction:column;align-items:center;justify-content:center;gap:28px;
+}
+.mobile-nav.open{display:flex}
+.mobile-nav a{
+  font-family:'Playfair Display',serif;font-size:32px;font-weight:700;
+  color:var(--white);cursor:pointer;transition:color .3s;letter-spacing:2px;
+}
+.mobile-nav a:hover{color:var(--amber)}
+.mobile-nav-close{
+  position:absolute;top:calc(var(--letterbox) + 20px);right:20px;
+  background:none;border:none;color:var(--white);font-size:24px;cursor:pointer;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){
+  :root{--letterbox:8px}
+  nav{padding:0 20px}
+  .nav-links{display:none}
+  .nav-ham{display:flex}
+  .sec{padding:72px 20px}
+  .about-grid{grid-template-columns:1fr;gap:40px}
+  .about-visual{min-height:320px}
+  .director-card{width:240px;height:320px}
+  .about-stats{grid-template-columns:repeat(2,1fr)}
+  .work-grid{grid-template-columns:1fr 1fr}
+  .work-item.w-wide{grid-column:span 2}
+  .curriculum-grid{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr;gap:36px}
+  .packages-grid{grid-template-columns:1fr}
+  .gig-grid{grid-template-columns:1fr}
+  .booking-content{padding:28px 20px}
+  .booking-hero{padding:36px 20px 20px}
+  .testimonial{padding:72px 20px}
+  .credits{gap:20px;padding:36px 20px}
+  .filmstrip{padding:0 20px}
+  footer{flex-direction:column;gap:16px;text-align:center;padding:28px 20px}
+  .form-row{grid-template-columns:1fr}
+  .modal{padding:28px 20px}
+  .vf-corner{display:none}
+  .hero-timecode,.hero-rec,.scroll-cue{display:none}
+}
+@media(max-width:600px){
+  .work-grid{grid-template-columns:1fr}
+  .work-item.w-wide{grid-column:span 1;aspect-ratio:16/9}
+  .about-stats{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- LETTERBOX -->
+<div class="letterbox-top"></div>
+<div class="letterbox-bottom"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo" onclick="navigateTo('home')">Avi Creates</div>
+  <ul class="nav-links">
+    <li><a onclick="navigateTo('home')" data-page="home">Home</a></li>
+    <li><a onclick="navigateTo('home','about')" data-page="about">About</a></li>
+    <li><a onclick="navigateTo('home','work')" data-page="work">Work</a></li>
+    <li><a onclick="navigateTo('home','learn')" data-page="learn">Curriculum</a></li>
+    <li><a onclick="navigateTo('booking')" data-page="booking">Booking</a></li>
+    <li><a onclick="navigateTo('contact')" data-page="contact">Contact</a></li>
+    <li><button class="nav-cta" onclick="navigateTo('booking')">Book Now</button></li>
+  </ul>
+  <button class="nav-ham" onclick="toggleMobileNav()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-nav-close" onclick="toggleMobileNav()">&#10005;</button>
+  <a onclick="navigateTo('home');toggleMobileNav()">Home</a>
+  <a onclick="navigateTo('home','about');toggleMobileNav()">About</a>
+  <a onclick="navigateTo('home','work');toggleMobileNav()">Work</a>
+  <a onclick="navigateTo('home','learn');toggleMobileNav()">Curriculum</a>
+  <a onclick="navigateTo('booking');toggleMobileNav()">Booking</a>
+  <a onclick="navigateTo('contact');toggleMobileNav()">Contact</a>
+</div>
+
+<!-- ===================== HOME ===================== -->
+<div class="page active" id="page-home">
+
+  <section class="hero">
+    <!-- Viewfinder -->
+    <div class="vf-corner tl"></div><div class="vf-corner tr"></div>
+    <div class="vf-corner bl"></div><div class="vf-corner br"></div>
+    <div class="vf-cross"></div>
+    <div class="hero-rec">REC</div>
+    <div class="hero-timecode" id="timecode">00:00:00:00</div>
+
+    <p class="hero-tag">Director &bull; Cinematographer &bull; Colourist &bull; Editor</p>
+    <h1>
+      Master the
+      <span class="line2">Cinematic Craft</span>
+    </h1>
+    <p class="hero-sub">
+      Award-winning filmmaker Avinash Bujhawan teaches tech professionals 
+      the art of cinematic video editing — from raw footage to final cut.
+    </p>
+    <div class="hero-cta">
+      <span class="btn btn-primary" onclick="navigateTo('booking')">Book a Session</span>
+      <span class="btn btn-outline" onclick="navigateTo('home','learn')">View Curriculum</span>
+    </div>
+    <div class="scroll-cue">
+      <div class="scroll-cue-line"></div>
+      <span>Scroll to explore</span>
+    </div>
+  </section>
+
+  <!-- FILMSTRIP -->
+  <div class="filmstrip">
+    <div class="filmstrip-hole"></div>
+    <div class="filmstrip-cell"></div><div class="filmstrip-hole"></div>
+    <div class="filmstrip-cell"></div><div class="filmstrip-hole"></div>
+    <div class="filmstrip-cell"></div><div class="filmstrip-hole"></div>
+    <div class="filmstrip-cell"></div><div class="filmstrip-hole"></div>
+    <div class="filmstrip-cell"></div><div class="filmstrip-hole"></div>
+    <div class="filmstrip-cell"></div><div class="filmstrip-hole"></div>
+    <div class="filmstrip-cell"></div><div class="filmstrip-hole"></div>
+    <div class="filmstrip-cell"></div><div class="filmstrip-hole"></div>
+    <div class="filmstrip-cell"></div><div class="filmstrip-hole"></div>
+    <div class="filmstrip-cell"></div><div class="filmstrip-hole"></div>
+  </div>
+
+  <!-- CREDITS -->
+  <div class="credits reveal">
+    <div class="credit"><div class="credit-label">As Seen On</div><div class="credit-val">Clarice (CBS)</div></div>
+    <div class="credit"><div class="credit-label">Directed</div><div class="credit-val">My Journey Home</div></div>
+    <div class="credit"><div class="credit-label">Based In</div><div class="credit-val">Trinidad &bull; Canada</div></div>
+    <div class="credit"><div class="credit-label">Follow</div><div class="credit-val">@avi_creates</div></div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ABOUT -->
+  <section class="sec" id="about">
+    <div class="max-w">
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <div class="sec-label">About the Filmmaker</div>
+          <div class="sec-title">From Set to <em>Screen</em></div>
+          <p>
+            <strong>Avinash Bujhawan</strong> is an award-winning Trinidadian-Canadian filmmaker, 
+            director, and cinematographer. With roots in Trinidad &amp; Tobago and British Columbia, 
+            Avi has spent over a decade honing his craft across independent film, music videos, 
+            travel content, documentaries, and major network television.
+          </p>
+          <p>
+            His credits include work on <strong>CBS's "Clarice"</strong> — the Silence of the Lambs 
+            series — and directing the documentary short <strong>"My Journey Home"</strong> (2023), 
+            telling the story of a 60's Scoop survivor. He's collaborated on productions alongside 
+            <strong>Jason Momoa</strong> and other industry heavyweights.
+          </p>
+          <p>
+            Now, Avi is making his production-level expertise accessible to tech professionals 
+            who want to master cinematic video editing and visual storytelling.
+          </p>
+          <div class="about-stats">
+            <div class="stat"><div class="stat-num">10+</div><div class="stat-label">Years</div></div>
+            <div class="stat"><div class="stat-num">284</div><div class="stat-label">Projects</div></div>
+            <div class="stat"><div class="stat-num">13K</div><div class="stat-label">Followers</div></div>
+            <div class="stat"><div class="stat-num">2</div><div class="stat-label">Countries</div></div>
+          </div>
+        </div>
+        <div class="about-visual reveal">
+          <div class="director-card">
+            <div class="dc-watermark">A</div>
+            <div class="director-card-inner">
+              <div class="dc-label">Director / DOP</div>
+              <div class="dc-name">Avinash<br>Bujhawan</div>
+              <div class="dc-role">Cinematographer &bull; Colourist &bull; Editor</div>
+            </div>
+          </div>
+          <span class="float-el f1">SHOT ON SONY &bull; 4K &bull; S-LOG3</span>
+          <span class="float-el f2">REC.709 &bull; 23.976 FPS</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- WORK -->
+  <section class="sec" id="work">
+    <div class="max-w">
+      <div class="sec-label reveal">Selected Work</div>
+      <div class="sec-title reveal">The <em>Reel</em></div>
+      <div class="work-grid reveal">
+        <div class="work-item w-wide" onclick="window.open('https://www.instagram.com/avi_creates/','_blank')">
+          <div class="work-item-bg" style="background:linear-gradient(135deg,#1a1510,#080604)">
+            <span>Clarice — CBS Series</span>
+          </div>
+          <div class="work-overlay">
+            <span class="wo-cat">Television</span>
+            <h3>Clarice (CBS)</h3>
+            <p>Additional Crew &bull; Production</p>
+            <span class="wo-link">View on Instagram →</span>
+          </div>
+        </div>
+        <div class="work-item" onclick="window.open('https://www.instagram.com/avi_creates/','_blank')">
+          <div class="work-item-bg" style="background:linear-gradient(135deg,#15110d,#060604)">
+            <span>My Journey Home</span>
+          </div>
+          <div class="work-overlay">
+            <span class="wo-cat">Documentary</span>
+            <h3>My Journey Home</h3>
+            <p>Director &bull; 2023</p>
+            <span class="wo-link">View Project →</span>
+          </div>
+        </div>
+        <div class="work-item" onclick="window.open('https://www.instagram.com/avi_creates/','_blank')">
+          <div class="work-item-bg" style="background:linear-gradient(135deg,#0d1510,#040806)">
+            <span>Guayamara Bay</span>
+          </div>
+          <div class="work-overlay">
+            <span class="wo-cat">Travel</span>
+            <h3>Guayamara Bay — Rough Beach</h3>
+            <p>Trinidad &bull; Director &bull; Colourist</p>
+            <span class="wo-link">View on Instagram →</span>
+          </div>
+        </div>
+        <div class="work-item" onclick="window.open('https://www.instagram.com/avi_creates/','_blank')">
+          <div class="work-item-bg" style="background:linear-gradient(135deg,#100d15,#060408)">
+            <span>Paragrant Bay</span>
+          </div>
+          <div class="work-overlay">
+            <span class="wo-cat">Travel</span>
+            <h3>Paragrant Bay — Trinidad</h3>
+            <p>Cinematography &bull; Edit</p>
+            <span class="wo-link">View on Instagram →</span>
+          </div>
+        </div>
+        <div class="work-item" onclick="window.open('https://www.instagram.com/avi_creates/','_blank')">
+          <div class="work-item-bg" style="background:linear-gradient(135deg,#150d0d,#080406)">
+            <span>Rumble!</span>
+          </div>
+          <div class="work-overlay">
+            <span class="wo-cat">Short Film</span>
+            <h3>Rumble!</h3>
+            <p>Director &bull; DOP &bull; Editor</p>
+            <span class="wo-link">View on Instagram →</span>
+          </div>
+        </div>
+        <div class="work-item w-wide" onclick="window.open('https://www.instagram.com/avi_creates/','_blank')">
+          <div class="work-item-bg" style="background:linear-gradient(135deg,#13150d,#060804)">
+            <span>West Coast Sunset — Timelapse Collection</span>
+          </div>
+          <div class="work-overlay">
+            <span class="wo-cat">Timelapse</span>
+            <h3>West Coast Sunset Series</h3>
+            <p>British Columbia &bull; Sony A7</p>
+            <span class="wo-link">View on Instagram →</span>
+          </div>
+        </div>
+        <div class="work-item" onclick="window.open('https://www.instagram.com/avi_creates/','_blank')">
+          <div class="work-item-bg" style="background:linear-gradient(135deg,#0d1013,#040608)">
+            <span>Music Videos</span>
+          </div>
+          <div class="work-overlay">
+            <span class="wo-cat">Music</span>
+            <h3>Music Video Direction</h3>
+            <p>Director &bull; DOP &bull; Colourist</p>
+            <span class="wo-link">View on Instagram →</span>
+          </div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:40px" class="reveal">
+        <a href="https://www.instagram.com/avi_creates/" target="_blank" class="btn btn-outline">
+          Full Portfolio on Instagram →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="filmstrip">
+    <div class="filmstrip-hole"></div>
+    <div class="filmstrip-cell"></div><div class="filmstrip-hole"></div>
+    <div class="filmstrip-cell"></div><div class="filmstrip-hole"></div>
+    <div class="filmstrip-cell"></div><div class="filmstrip-hole"></div>
+    <div class="filmstrip-cell"></div><div class="filmstrip-hole"></div>
+    <div class="filmstrip-cell"></div><div class="filmstrip-hole"></div>
+    <div class="filmstrip-cell"></div><div class="filmstrip-hole"></div>
+    <div class="filmstrip-cell"></div><div class="filmstrip-hole"></div>
+    <div class="filmstrip-cell"></div><div class="filmstrip-hole"></div>
+    <div class="filmstrip-cell"></div><div class="filmstrip-hole"></div>
+    <div class="filmstrip-cell"></div><div class="filmstrip-hole"></div>
+  </div>
+
+  <!-- CURRICULUM -->
+  <section class="sec" id="learn">
+    <div class="max-w">
+      <div class="sec-label reveal">What You'll Learn</div>
+      <div class="sec-title reveal">The <em>Curriculum</em></div>
+      <div class="curriculum-grid">
+        <div class="module reveal">
+          <div class="module-num">01</div>
+          <h3>Editing Foundations</h3>
+          <p>Master non-linear editing — timeline management, clip organization, project structure, and professional editorial workflows from assembly to final delivery.</p>
+          <div class="module-tags"><span class="module-tag">Premiere Pro</span><span class="module-tag">DaVinci Resolve</span><span class="module-tag">Final Cut Pro</span><span class="module-tag">Project Setup</span></div>
+        </div>
+        <div class="module reveal">
+          <div class="module-num">02</div>
+          <h3>Cinematic Storytelling</h3>
+          <p>Pacing, rhythm, emotional arc. Shape raw footage into compelling narratives with J-cuts, L-cuts, match cuts, cross-cutting, and montage theory.</p>
+          <div class="module-tags"><span class="module-tag">Pacing</span><span class="module-tag">Narrative Arc</span><span class="module-tag">Transitions</span><span class="module-tag">Scene Building</span></div>
+        </div>
+        <div class="module reveal">
+          <div class="module-num">03</div>
+          <h3>Colour Grading</h3>
+          <p>From flat LOG to cinematic color. Primary/secondary correction, LUT workflows, skin tone matching, scene consistency, building your signature look.</p>
+          <div class="module-tags"><span class="module-tag">DaVinci Resolve</span><span class="module-tag">Color Wheels</span><span class="module-tag">LUTs</span><span class="module-tag">Scopes</span></div>
+        </div>
+        <div class="module reveal">
+          <div class="module-num">04</div>
+          <h3>Sound Design & Mix</h3>
+          <p>Audio is half the film. Dialogue cleanup, ambient layering, SFX timing, music editing, and mixing for theater, YouTube, and social delivery.</p>
+          <div class="module-tags"><span class="module-tag">Audio Sync</span><span class="module-tag">EQ & Compression</span><span class="module-tag">Foley</span><span class="module-tag">Mixing</span></div>
+        </div>
+        <div class="module reveal">
+          <div class="module-num">05</div>
+          <h3>Motion Graphics & VFX</h3>
+          <p>Titles, lower thirds, compositing, green screen keying, motion tracking. After Effects and Fusion integrated into your editing workflow.</p>
+          <div class="module-tags"><span class="module-tag">After Effects</span><span class="module-tag">Fusion</span><span class="module-tag">Compositing</span><span class="module-tag">Tracking</span></div>
+        </div>
+        <div class="module reveal">
+          <div class="module-num">06</div>
+          <h3>Export & Showreel</h3>
+          <p>Encoding, codecs, delivery specs for every platform. Build a standout showreel. Render pipelines, proxies, and professional presentation.</p>
+          <div class="module-tags"><span class="module-tag">Codecs</span><span class="module-tag">Export Settings</span><span class="module-tag">Showreel</span><span class="module-tag">Delivery</span></div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:40px" class="reveal">
+        <span class="btn btn-primary" onclick="navigateTo('booking')">Start Learning →</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- TESTIMONIAL -->
+  <section class="testimonial reveal">
+    <blockquote>
+      Avi doesn't just teach you the tools — he rewires how you see footage. 
+      After two months, my edits went from looking like tutorials to feeling like short films.
+    </blockquote>
+    <cite>Alex Chen</cite>
+    <span class="cite-role">Senior Software Engineer → Content Creator</span>
+  </section>
+
+</div>
+
+<!-- ===================== BOOKING ===================== -->
+<div class="page" id="page-booking">
+  <div class="booking-hero">
+    <div class="sec-label" style="justify-content:center;display:flex">Book Avi</div>
+    <div class="sec-title" style="text-align:center;margin-bottom:12px">Learn the Craft <em>or</em> Hire for a Gig</div>
+    <p style="color:var(--gray-l);font-size:14px;max-width:500px;margin:0 auto;line-height:1.7">
+      Master cinematic editing with 1-on-1 consulting, or bring Avi onto your next production.
+    </p>
+    <div class="booking-tabs">
+      <button class="booking-tab active" onclick="switchTab('learn')">Learn a Skill</button>
+      <button class="booking-tab" onclick="switchTab('hire')">Hire for a Gig</button>
+    </div>
+  </div>
+
+  <div class="booking-content" id="tab-learn">
+    <div class="sec-label reveal">Consulting Packages</div>
+    <div class="sec-title reveal" style="font-size:clamp(24px,3.5vw,44px)">Level Up Your <em>Editing</em></div>
+    <div class="packages-grid">
+      <div class="package reveal">
+        <div class="package-name">Starter</div>
+        <div class="package-price">$150 <small>/ session</small></div>
+        <div class="package-desc">A single 90-minute deep-dive where Avi assesses your skill level and builds a personalized learning roadmap.</div>
+        <ul class="package-features">
+          <li>90-minute 1-on-1 video call</li><li>Skill assessment & roadmap</li>
+          <li>Software setup guidance</li><li>Curated resources list</li><li>1 week email follow-up</li>
+        </ul>
+        <button class="btn btn-outline" onclick="openModal('Starter Session','$150 / session')">Book Starter</button>
+      </div>
+      <div class="package featured reveal">
+        <div class="package-name">Intensive</div>
+        <div class="package-price">$800 <small>/ 6 sessions</small></div>
+        <div class="package-desc">The full curriculum. Six structured sessions covering editing, colour, sound, motion graphics, and delivery — with homework and feedback.</div>
+        <ul class="package-features">
+          <li>6 × 90-min sessions (bi-weekly)</li><li>Full curriculum (Modules 1–6)</li>
+          <li>Project-based homework + feedback</li><li>Raw footage packs</li>
+          <li>Showreel review & portfolio help</li><li>Slack access for ongoing Q&A</li>
+        </ul>
+        <button class="btn btn-primary" onclick="openModal('Intensive Program','$800 / 6 sessions')">Book Intensive</button>
+      </div>
+      <div class="package reveal">
+        <div class="package-name">Ongoing</div>
+        <div class="package-price">$350 <small>/ month</small></div>
+        <div class="package-desc">Monthly mentorship retainer. For active creators who need a pro on-call for review, troubleshooting, and creative direction.</div>
+        <ul class="package-features">
+          <li>2 × 60-min sessions per month</li><li>Async edit reviews (up to 3/mo)</li>
+          <li>Priority Slack support</li><li>Colour grading check-ins</li><li>Industry trend updates</li>
+        </ul>
+        <button class="btn btn-outline" onclick="openModal('Ongoing Mentorship','$350 / month')">Book Ongoing</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="booking-content" id="tab-hire" style="display:none">
+    <div class="sec-label reveal">Production Services</div>
+    <div class="sec-title reveal" style="font-size:clamp(24px,3.5vw,44px)">Hire Avi for Your <em>Project</em></div>
+    <div class="gig-grid">
+      <div class="gig-card reveal">
+        <span class="gig-icon">🎬</span><h3>Full Video Production</h3>
+        <p>End-to-end filmmaking — pre-production through shooting, editing, colour grading, and delivery. Brand films, short docs, promo content.</p>
+        <div class="gig-rate">Custom Quote <small>based on scope</small></div>
+        <button class="btn btn-outline btn-sm" onclick="openModal('Full Video Production','Custom quote')">Request Quote</button>
+      </div>
+      <div class="gig-card reveal">
+        <span class="gig-icon">🎥</span><h3>Cinematography / DOP</h3>
+        <p>Professional camera work, lighting design, and shot composition for film, commercial, or music video production.</p>
+        <div class="gig-rate">From $500 <small>/ day</small></div>
+        <button class="btn btn-outline btn-sm" onclick="openModal('Cinematography / DOP','From $500/day')">Book DOP</button>
+      </div>
+      <div class="gig-card reveal">
+        <span class="gig-icon">🎨</span><h3>Colour Grading</h3>
+        <p>Professional colour correction and creative grading for existing footage. From LOG correction to signature cinematic looks.</p>
+        <div class="gig-rate">From $200 <small>/ project</small></div>
+        <button class="btn btn-outline btn-sm" onclick="openModal('Colour Grading','From $200/project')">Book Grading</button>
+      </div>
+      <div class="gig-card reveal">
+        <span class="gig-icon">✂️</span><h3>Video Editing</h3>
+        <p>Professional post-production — assembly through fine cut, sound design, music, and final master for any platform.</p>
+        <div class="gig-rate">From $300 <small>/ project</small></div>
+        <button class="btn btn-outline btn-sm" onclick="openModal('Video Editing','From $300/project')">Book Editing</button>
+      </div>
+      <div class="gig-card reveal">
+        <span class="gig-icon">🌴</span><h3>Travel & Location Content</h3>
+        <p>Cinematic destination videos. Specialist in Caribbean and West Coast visuals — tourism boards, resorts, travel brands.</p>
+        <div class="gig-rate">Custom Quote <small>based on location</small></div>
+        <button class="btn btn-outline btn-sm" onclick="openModal('Travel Content','Custom quote')">Request Quote</button>
+      </div>
+      <div class="gig-card reveal">
+        <span class="gig-icon">🎵</span><h3>Music Video Direction</h3>
+        <p>Full music video production — concept, location scout, shoot, edit, and colour grade. Indie to major label.</p>
+        <div class="gig-rate">From $1,000 <small>/ video</small></div>
+        <button class="btn btn-outline btn-sm" onclick="openModal('Music Video Direction','From $1,000/video')">Book Video</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== CONTACT ===================== -->
+<div class="page" id="page-contact">
+  <section class="sec">
+    <div class="max-w">
+      <div class="sec-label reveal">Get In Touch</div>
+      <div class="sec-title reveal">Let's <em>Connect</em></div>
+      <div class="contact-grid">
+        <div class="reveal">
+          <p style="color:var(--gray-l);line-height:1.9;font-size:14px;margin-bottom:24px">
+            Whether you're a developer leveling up your content, a PM learning visual 
+            communication, or someone in tech ready to explore filmmaking — reach out. 
+            Avi responds to every message.
+          </p>
+          <div class="contact-detail"><label>Email</label><a href="mailto:hello@avicreates.com">hello@avicreates.com</a></div>
+          <div class="contact-detail"><label>Instagram</label><a href="https://www.instagram.com/avi_creates/" target="_blank">@avi_creates</a></div>
+          <div class="contact-detail"><label>Threads</label><a href="https://www.threads.com/@avi_creates" target="_blank">@avi_creates</a></div>
+          <div class="contact-detail"><label>IMDB</label><a href="https://www.imdb.com/name/nm12114326/" target="_blank">Avinash Bujhawan</a></div>
+          <div class="contact-detail"><label>Based In</label><span>British Columbia, Canada &bull; Trinidad &amp; Tobago</span></div>
+          <div class="social-row">
+            <a href="https://www.instagram.com/avi_creates/" target="_blank" class="social-btn">IG</a>
+            <a href="https://www.threads.com/@avi_creates" target="_blank" class="social-btn">TH</a>
+            <a href="https://www.imdb.com/name/nm12114326/" target="_blank" class="social-btn">IM</a>
+          </div>
+        </div>
+        <form class="reveal" id="contactForm" onsubmit="handleContact(event)">
+          <div class="form-row">
+            <div class="form-group"><label>First Name</label><input type="text" placeholder="John" required></div>
+            <div class="form-group"><label>Last Name</label><input type="text" placeholder="Doe" required></div>
+          </div>
+          <div class="form-group"><label>Email</label><input type="email" placeholder="you@company.com" required></div>
+          <div class="form-group"><label>Subject</label>
+            <select required>
+              <option value="" disabled selected>What's this about?</option>
+              <option>Learning / Consulting</option><option>Hiring for a Project</option>
+              <option>Collaboration</option><option>Press / Media</option><option>General Inquiry</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Message</label><textarea placeholder="Tell me what you have in mind..." required></textarea></div>
+          <button type="submit" class="btn btn-primary" style="width:100%;text-align:center">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== MODAL ===================== -->
+<div class="modal-overlay" id="bookingModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">&#10005;</button>
+    <div id="modalForm">
+      <h2>Book a Session</h2>
+      <span class="modal-sub" id="modalPkg">Starter Session — $150</span>
+      <form onsubmit="handleBooking(event)">
+        <div class="form-row">
+          <div class="form-group"><label>First Name</label><input type="text" placeholder="John" required></div>
+          <div class="form-group"><label>Last Name</label><input type="text" placeholder="Doe" required></div>
+        </div>
+        <div class="form-group"><label>Email</label><input type="email" placeholder="you@company.com" required></div>
+        <div class="form-group"><label>Phone (Optional)</label><input type="tel" placeholder="+1 (555) 000-0000"></div>
+        <div class="form-group"><label>Preferred Start Date</label><input type="date" required></div>
+        <div class="form-group"><label>Skill Level</label>
+          <select required>
+            <option value="" disabled selected>Select one</option>
+            <option>Complete beginner</option><option>Some editing experience</option>
+            <option>Intermediate editor</option><option>Advanced — need specific help</option>
+            <option>N/A — hiring for a gig</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Your Goals</label><textarea placeholder="What do you want to achieve?"></textarea></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;text-align:center">Confirm Booking</button>
+      </form>
+    </div>
+    <div class="form-success" id="modalSuccess">
+      <span class="fs-icon">✓</span>
+      <h3>Booking Confirmed!</h3>
+      <p>Avi will review your request and respond within 24–48 hours with availability and next steps.</p>
+      <button class="btn btn-outline" style="margin-top:20px" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Avi Creates</div>
+  <div class="footer-links">
+    <a onclick="navigateTo('home')">Home</a>
+    <a onclick="navigateTo('home','about')">About</a>
+    <a onclick="navigateTo('home','work')">Work</a>
+    <a onclick="navigateTo('booking')">Book</a>
+    <a onclick="navigateTo('contact')">Contact</a>
+    <a href="https://www.instagram.com/avi_creates/" target="_blank">Instagram</a>
+  </div>
+  <div class="footer-copy">© 2026 Avi Creates. All rights reserved.</div>
+</footer>
+
+<script>
+/* ===== TIMECODE ===== */
+let tc=0;
+const tcEl=document.getElementById('timecode');
+function updateTC(){
+  tc++;
+  const f=tc%24,s=Math.floor(tc/24)%60,m=Math.floor(tc/1440)%60,h=Math.floor(tc/86400);
+  if(tcEl)tcEl.textContent=
+    String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+
+    String(s).padStart(2,'0')+':'+String(f).padStart(2,'0');
+}
+setInterval(updateTC,1000/24);
+
+/* ===== SPA NAV ===== */
+function navigateTo(page,section){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const t=document.getElementById('page-'+page);
+  if(t)t.classList.add('active');
+  document.querySelectorAll('.nav-links a[data-page]').forEach(a=>a.classList.remove('active'));
+  const al=document.querySelector('.nav-links a[data-page="'+(section||page)+'"]');
+  if(al)al.classList.add('active');
+  if(section){setTimeout(()=>{const el=document.getElementById(section);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})},120)}
+  else{window.scrollTo({top:0,behavior:'smooth'})}
+  setTimeout(initReveals,200);
+}
+
+/* ===== MOBILE NAV ===== */
+function toggleMobileNav(){document.getElementById('mobileNav').classList.toggle('open')}
+
+/* ===== BOOKING TABS ===== */
+function switchTab(tab){
+  document.querySelectorAll('.booking-tab').forEach(t=>t.classList.remove('active'));
+  event.target.classList.add('active');
+  document.getElementById('tab-learn').style.display=tab==='learn'?'block':'none';
+  document.getElementById('tab-hire').style.display=tab==='hire'?'block':'none';
+  setTimeout(initReveals,100);
+}
+
+/* ===== MODAL ===== */
+function openModal(name,price){
+  document.getElementById('modalPkg').textContent=name+' — '+price;
+  document.getElementById('modalForm').style.display='block';
+  document.getElementById('modalSuccess').style.display='none';
+  document.getElementById('bookingModal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){
+  document.getElementById('bookingModal').classList.remove('open');
+  document.body.style.overflow='';
+}
+function handleBooking(e){
+  e.preventDefault();
+  document.getElementById('modalForm').style.display='none';
+  document.getElementById('modalSuccess').style.display='block';
+}
+document.getElementById('bookingModal').addEventListener('click',function(e){if(e.target===this)closeModal()});
+
+/* ===== CONTACT ===== */
+function handleContact(e){
+  e.preventDefault();
+  const btn=e.target.querySelector('button[type="submit"]');
+  btn.textContent='MESSAGE SENT ✓';btn.style.background='var(--green)';btn.style.color='var(--bg)';btn.disabled=true;
+  setTimeout(()=>{btn.textContent='SEND MESSAGE';btn.style.background='';btn.style.color='';btn.disabled=false;e.target.reset()},4000);
+}
+
+/* ===== REVEALS ===== */
+function initReveals(){
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}});
+  },{threshold:.1});
+  document.querySelectorAll('.reveal:not(.visible)').forEach(el=>obs.observe(el));
+}
+initReveals();
+
+/* ===== ESC ===== */
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){closeModal();const mn=document.getElementById('mobileNav');if(mn.classList.contains('open'))toggleMobileNav()}
+});
+</script>
+</body>
+</html>
